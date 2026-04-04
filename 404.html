@@ -1,0 +1,152 @@
+{% extends 'store/base.html' %}
+{% block content %}
+
+<style>
+.list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+.search-bar {
+    display: flex;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    max-width: 400px;
+    width: 100%;
+}
+.search-bar input {
+    flex: 1;
+    padding: 11px 16px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    border: none;
+    outline: none;
+    color: var(--text);
+    background: transparent;
+}
+.search-bar input::placeholder { color: #9ca3af; }
+.search-bar button {
+    padding: 10px 18px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.search-bar button:hover { opacity: 0.9; }
+
+.results-info {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+.results-info strong { color: var(--text); }
+
+.clear-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--blue);
+    font-weight: 600;
+    margin-left: 10px;
+}
+.clear-search:hover { text-decoration: underline; }
+
+.empty-state {
+    text-align: center;
+    padding: 80px 24px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+}
+.empty-state .icon { font-size: 52px; margin-bottom: 16px; }
+.empty-state h3 {
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+.empty-state p { color: var(--text-muted); margin-bottom: 24px; }
+.btn-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: opacity 0.2s;
+}
+.btn-clear:hover { opacity: 0.9; }
+</style>
+
+<div class="list-header">
+    <h2 class="section-title" style="margin-bottom:0;">
+        {% if query %}Search Results{% else %}All Products{% endif %}
+    </h2>
+
+    <!-- search bar -->
+    <form class="search-bar" method="get" action="{% url 'product_list' %}">
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search products..."
+            autocomplete="off"
+        >
+        <button type="submit">🔍</button>
+    </form>
+</div>
+
+<!-- results info -->
+{% if query %}
+<p class="results-info" style="margin-bottom:24px;">
+    {% if products %}
+        Showing <strong>{{ products|length }} result{{ products|length|pluralize }}</strong> for "<strong>{{ query }}</strong>"
+    {% else %}
+        No results for "<strong>{{ query }}</strong>"
+    {% endif %}
+    <a href="{% url 'product_list' %}" class="clear-search">✕ Clear</a>
+</p>
+{% endif %}
+
+{% if products %}
+    <div class="product-grid">
+        {% for product in products %}
+            <a href="{% url 'product_detail' product.id %}" class="product-card-link">
+                <div class="product-card">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+                    {% else %}
+                        <div class="product-img" style="display:flex;align-items:center;justify-content:center;font-size:48px;background:#e8f0fe;">📦</div>
+                    {% endif %}
+                    <div class="product-info">
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p class="product-price">Rs {{ product.price }}</p>
+                        <span class="product-view">View Product →</span>
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+
+{% else %}
+    <div class="empty-state">
+        <div class="icon">🔍</div>
+        <h3>No products found</h3>
+        <p>Try a different keyword or browse all products.</p>
+        <a href="{% url 'product_list' %}" class="btn-clear">Browse All Products</a>
+    </div>
+{% endif %}
+
+{% endblock %}

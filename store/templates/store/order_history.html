@@ -1,0 +1,77 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<style>
+* { box-sizing: border-box; }
+.orders-page { max-width: 860px; margin: 0 auto; }
+.page-title { font-family: var(--font-head); font-size: 30px; font-weight: 800; margin-bottom: 28px; letter-spacing: -0.5px; }
+
+.order-card { background: #fff; border-radius: 16px; border: 1.5px solid var(--border); box-shadow: var(--shadow-sm); margin-bottom: 20px; overflow: hidden; }
+.order-card-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; background: #fafbff; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px; }
+.order-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.order-id-label { font-family: var(--font-head); font-size: 16px; font-weight: 800; color: var(--text); }
+.order-date { font-size: 13px; color: var(--text-muted); }
+.status-badge { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+.status-pending   { background: #fef9c3; color: #713f12; }
+.status-confirmed { background: #dbeafe; color: #1e40af; }
+.status-delivered { background: #d1fae5; color: #065f46; }
+.status-cancelled { background: #fee2e2; color: #991b1b; }
+.order-total-label { font-family: var(--font-head); font-size: 16px; font-weight: 800; color: var(--green); }
+
+.order-items { padding: 16px 24px; }
+.order-item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.order-item-row:last-child { border-bottom: none; }
+.oi-name  { color: var(--text); font-weight: 500; flex: 1; }
+.oi-qty   { color: var(--text-muted); margin: 0 16px; }
+.oi-price { font-weight: 700; color: var(--text); }
+
+/* EMPTY */
+.empty { text-align: center; padding: 60px 24px; }
+.empty .icon { font-size: 56px; margin-bottom: 16px; }
+.empty h3 { font-family: var(--font-head); font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+.empty p { color: var(--text-muted); margin-bottom: 24px; }
+.btn-shop { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; background: var(--blue); color: #fff; border-radius: 10px; font-weight: 700; }
+.btn-shop:hover { opacity: 0.9; }
+</style>
+
+<div class="orders-page">
+    <h1 class="page-title">📋 My Orders</h1>
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-card-header">
+                <div class="order-meta">
+                    <span class="order-id-label">Order #{{ order.id }}</span>
+                    <span class="order-date">{{ order.created_at|date:"d M Y, h:i A" }}</span>
+                    <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
+                </div>
+                <div class="order-total-label">Rs {{ order.total }}</div>
+            </div>
+
+            <div class="order-items">
+                {% for item in order.items.all %}
+                <div class="order-item-row">
+                    <span class="oi-name">{{ item.product.name }}</span>
+                    <span class="oi-qty">× {{ item.quantity }}</span>
+                    <span class="oi-price">Rs {{ item.get_subtotal }}</span>
+                </div>
+                {% endfor %}
+                <div style="font-size:13px;color:var(--text-muted);margin-top:10px;">
+                    📍 {{ order.address }}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    {% else %}
+    <div class="order-card">
+        <div class="empty">
+            <div class="icon">📦</div>
+            <h3>No orders yet</h3>
+            <p>You haven't placed any orders. Start shopping!</p>
+            <a href="{% url 'product_list' %}" class="btn-shop">Browse Products →</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<style>
+* { box-sizing: border-box; }
+.success-page { max-width: 680px; margin: 0 auto; text-align: center; }
+.success-icon { font-size: 72px; margin-bottom: 20px; animation: pop 0.5s cubic-bezier(.22,.68,0,1.4) both; }
+@keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.success-page h1 { font-family: var(--font-head); font-size: 34px; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+.success-page p { color: var(--text-muted); font-size: 16px; margin-bottom: 32px; }
+
+/* ORDER CARD */
+.order-card { background: #fff; border-radius: 20px; border: 1.5px solid var(--border); box-shadow: var(--shadow-md); padding: 32px; text-align: left; margin-bottom: 28px; }
+.order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 10px; }
+.order-id { font-family: var(--font-head); font-size: 18px; font-weight: 800; color: var(--text); }
+.status-badge { font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 20px; background: #fef9c3; color: #713f12; }
+.order-items-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 12px; }
+.order-item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.order-item-row:last-child { border-bottom: none; }
+.oi-name { color: var(--text); font-weight: 500; }
+.oi-qty  { color: var(--text-muted); }
+.oi-price { font-weight: 700; color: var(--text); }
+.order-total { display: flex; justify-content: space-between; font-family: var(--font-head); font-size: 20px; font-weight: 800; border-top: 2px solid var(--border); padding-top: 16px; margin-top: 8px; }
+.order-total span:last-child { color: var(--green); }
+
+.delivery-info { background: var(--blue-light); border-radius: 12px; padding: 18px 20px; margin-top: 20px; }
+.delivery-info h4 { font-family: var(--font-head); font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #1a56db; }
+.delivery-info p  { font-size: 14px; color: #374151; line-height: 1.6; }
+
+/* ACTIONS */
+.action-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; background: var(--blue); color: #fff; border-radius: 12px; font-weight: 700; font-size: 15px; transition: opacity 0.2s; }
+.btn-primary:hover { opacity: 0.9; }
+.btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border: 2px solid var(--border); color: var(--text); border-radius: 12px; font-weight: 600; font-size: 15px; transition: border-color 0.2s; }
+.btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+</style>
+
+<div class="success-page">
+    <div class="success-icon">🎉</div>
+    <h1>Order Placed!</h1>
+    <p>Thank you, {{ order.user.username }}! Your order has been confirmed and will be delivered soon.</p>
+
+    <div class="order-card">
+        <div class="order-header">
+            <div class="order-id">Order #{{ order.id }}</div>
+            <span class="status-badge">{{ order.get_status_display }}</span>
+        </div>
+
+        <div class="order-items-title">Items Ordered</div>
+        {% for item in order.items.all %}
+        <div class="order-item-row">
+            <span class="oi-name">{{ item.product.name }}</span>
+            <span class="oi-qty">× {{ item.quantity }}</span>
+            <span class="oi-price">Rs {{ item.get_subtotal }}</span>
+        </div>
+        {% endfor %}
+
+        <div class="order-total">
+            <span>Total Paid</span>
+            <span>Rs {{ order.total }}</span>
+        </div>
+
+        <div class="delivery-info">
+            <h4>📦 Delivery Details</h4>
+            <p>
+                <strong>{{ order.full_name }}</strong><br>
+                {{ order.phone }}<br>
+                {{ order.address }}
+            </p>
+        </div>
+    </div>
+
+    <div class="action-btns">
+        <a href="{% url 'order_history' %}" class="btn-primary">📋 My Orders</a>
+        <a href="{% url 'home' %}" class="btn-secondary">🏠 Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}

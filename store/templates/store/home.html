@@ -1,0 +1,154 @@
+{% extends 'store/base.html' %}
+{% block content %}
+
+<style>
+/* HERO */
+.hero {
+    background: linear-gradient(135deg, #0d6efd 0%, #1a3c8f 60%, #0f172a 100%);
+    border-radius: 20px;
+    padding: 72px 60px;
+    margin-bottom: 52px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+.hero::before, .hero::after {
+    content: ''; position: absolute; border-radius: 50%; opacity: 0.08; pointer-events: none;
+}
+.hero::before { width: 500px; height: 500px; background: #fff; top: -200px; right: -100px; }
+.hero::after  { width: 300px; height: 300px; background: #6ea8fe; bottom: -120px; left: -60px; opacity: 0.12; }
+
+.hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9);
+    font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 20px;
+    margin-bottom: 22px; border: 1px solid rgba(255,255,255,0.18);
+}
+.hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800; color: #fff; line-height: 1.1;
+    letter-spacing: -1px; margin-bottom: 16px; position: relative; z-index: 1;
+}
+.hero h1 span {
+    background: linear-gradient(90deg, #93c5fd, #bfdbfe);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero p { color: rgba(255,255,255,0.7); font-size: 18px; margin-bottom: 36px; position: relative; z-index: 1; }
+
+.hero-search {
+    display: flex; max-width: 580px; margin: 0 auto;
+    background: #fff; border-radius: 14px;
+    box-shadow: 0 20px 48px rgba(0,0,0,0.25);
+    overflow: hidden; position: relative; z-index: 1;
+}
+.hero-search input { flex: 1; padding: 16px 20px; font-family: var(--font-body); font-size: 15px; border: none; outline: none; color: var(--text); background: transparent; }
+.hero-search input::placeholder { color: #9ca3af; }
+.hero-search button { padding: 14px 28px; background: var(--blue); color: #fff; font-family: var(--font-head); font-size: 15px; font-weight: 700; border: none; cursor: pointer; transition: opacity 0.2s; }
+.hero-search button:hover { opacity: 0.9; }
+
+.hero-stats { display: flex; justify-content: center; gap: 40px; margin-top: 40px; position: relative; z-index: 1; flex-wrap: wrap; }
+.hero-stat { text-align: center; }
+.hero-stat strong { display: block; font-family: var(--font-head); font-size: 22px; font-weight: 800; color: #fff; }
+.hero-stat span  { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+/* SECTION HEADER — title + see all button on same row */
+.section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+.section-header .section-title { margin-bottom: 0; }
+.see-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 20px;
+    border: 2px solid var(--blue);
+    border-radius: 10px;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+    margin-bottom: 12px;     /* align with title baseline */
+}
+.see-all-link:hover { background: var(--blue); color: #fff; }
+
+@media (max-width: 600px) {
+    .hero { padding: 48px 24px; }
+    .hero-stats { gap: 24px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+</style>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-tag">⚡ Nepal's Tech Store</div>
+    <h1>Find the <span>Best Tech</span><br>at the Best Price</h1>
+    <p>Laptops, phones, gadgets & accessories — all in one place</p>
+    <form class="hero-search" method="get" action="{% url 'product_list' %}">
+        <input type="text" name="q" placeholder="Search for laptops, phones, earbuds..." autocomplete="off">
+        <button type="submit">🔍 Search</button>
+    </form>
+    <div class="hero-stats">
+        <div class="hero-stat"><strong>500+</strong><span>Products</span></div>
+        <div class="hero-stat"><strong>50+</strong><span>Brands</span></div>
+        <div class="hero-stat"><strong>10K+</strong><span>Happy Customers</span></div>
+    </div>
+</section>
+
+<!-- CATEGORIES — max 6 shown, "See All" button -->
+<section style="margin-bottom:52px;">
+    <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+        <a href="{% url 'category_list' %}" class="see-all-link">See All Categories →</a>
+    </div>
+
+    <div class="category-grid">
+        {% for category in categories %}
+            <a href="{% url 'category_products' category.id %}" class="category-card-link">
+                <div class="category-card">
+                    {% if category.image %}
+                        <img src="{{ category.image.url }}" alt="{{ category.name }}" class="category-img">
+                    {% else %}
+                        <div class="category-placeholder">{{ category.name|slice:":1" }}</div>
+                    {% endif %}
+                    <h3 class="category-name">{{ category.name }}</h3>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PRODUCTS — exactly 8 products, 4 per row = 2 rows -->
+<section>
+    <div class="section-header">
+        <h2 class="section-title">Latest Products</h2>
+        <a href="{% url 'product_list' %}" class="see-all-link">See All Products →</a>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+            <a href="{% url 'product_detail' product.id %}" class="product-card-link">
+                <div class="product-card">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+                    {% else %}
+                        <div class="product-img" style="display:flex;align-items:center;justify-content:center;font-size:48px;background:#e8f0fe;">📦</div>
+                    {% endif %}
+                    <div class="product-info">
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p class="product-price">Rs {{ product.price }}</p>
+                        <span class="product-view">View Product →</span>
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
