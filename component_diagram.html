@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechKart - Component Diagram</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        svg {
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.07));
+        }
+    </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 680" width="1050" height="680">
+    <defs>
+        <style>
+            .comp-box { fill: #fff; stroke: #222; stroke-width: 1.8; }
+            .comp-icon-outer { fill: #fff; stroke: #222; stroke-width: 1.4; }
+            .comp-icon-tab { fill: #fff; stroke: #222; stroke-width: 1.2; }
+            .pkg-box { fill: none; stroke: #222; stroke-width: 2; }
+            .pkg-label-bg { fill: #fff; }
+            .label-bold { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 14px; fill: #111; }
+            .label-normal { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 400; font-size: 12px; fill: #333; }
+            .label-small { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 400; font-size: 11px; fill: #555; }
+            .label-title { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 15px; fill: #111; }
+            .line { stroke: #222; stroke-width: 1.6; fill: none; }
+            .line-dashed { stroke: #222; stroke-width: 1.4; fill: none; stroke-dasharray: 6,4; }
+            .iface-circle { fill: #fff; stroke: #222; stroke-width: 1.6; }
+            .iface-socket { fill: none; stroke: #222; stroke-width: 1.6; }
+            .iface-label { font-family: 'Segoe UI', Arial, sans-serif; font-style: italic; font-size: 11px; fill: #444; }
+            .db-shape { fill: #fff; stroke: #222; stroke-width: 1.8; }
+            .actor-circle { fill: #fff; stroke: #222; stroke-width: 1.6; }
+        </style>
+    </defs>
+
+    <!-- Background -->
+    <rect width="1050" height="680" fill="#fff"/>
+
+    <!-- ========== CUSTOMER WEB BROWSER (Left) ========== -->
+    <!-- Component box -->
+    <rect x="30" y="215" width="160" height="70" rx="3" class="comp-box"/>
+    <!-- Component icon -->
+    <rect x="147" y="219" width="18" height="12" rx="1.5" class="comp-icon-outer"/>
+    <rect x="143" y="221" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <rect x="143" y="226" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <text x="110" y="248" text-anchor="middle" class="label-bold">Customer</text>
+    <text x="110" y="265" text-anchor="middle" class="label-normal">Web Browser</text>
+
+    <!-- ========== CORE PLATFORM PACKAGE ========== -->
+    <rect x="295" y="30" width="430" height="560" rx="4" class="pkg-box"/>
+    <!-- <rect x="310" y="18" width="310" height="26" rx="3" class="pkg-label-bg" stroke="#222" stroke-width="1.5"/> -->
+    <!-- <text x="465" y="36" text-anchor="middle" class="label-title">Core TechKart Platform Components</text> -->
+
+    <!-- ===== Component 1: Users / Customer Accounts ===== -->
+    <rect x="420" y="65" width="175" height="70" rx="3" class="comp-box"/>
+    <rect x="552" y="69" width="18" height="12" rx="1.5" class="comp-icon-outer"/>
+    <rect x="548" y="71" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <rect x="548" y="76" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <text x="500" y="95" text-anchor="middle" class="label-bold">Users</text>
+    <text x="500" y="112" text-anchor="middle" class="label-normal">Customer Accounts</text>
+
+    <!-- Provided interface (lollipop) - left side of Users -->
+    <line x1="420" y1="100" x2="365" y2="100" class="line"/>
+    <circle cx="360" cy="100" r="6" class="iface-circle"/>
+
+    <!-- Required interface (socket) from client -->
+    <line x1="190" y1="240" x2="280" y2="240" class="line-dashed"/>
+    <!-- Bend line up to Users socket -->
+    <line x1="280" y1="240" x2="280" y2="100" class="line-dashed"/>
+    <line x1="280" y1="100" x2="348" y2="100" class="line-dashed"/>
+    <!-- Socket arc -->
+    <path d="M 348,93 A 7,7 0 0,1 348,107" class="iface-socket"/>
+    <!-- Interface labels -->
+    <text x="310" y="88" text-anchor="middle" class="iface-label">auth</text>
+
+    <!-- Data interface to DB -->
+    <line x1="595" y1="100" x2="680" y2="100" class="line"/>
+    <circle cx="685" cy="100" r="5" class="iface-circle"/>
+    <line x1="690" y1="100" x2="790" y2="100" class="line-dashed"/>
+    <!-- Bend down to DB -->
+    <line x1="790" y1="100" x2="790" y2="280" class="line-dashed"/>
+    <text x="640" y="90" text-anchor="middle" class="iface-label">data</text>
+
+    <!-- ===== Component 2: Cart & Orders ===== -->
+    <rect x="420" y="185" width="175" height="70" rx="3" class="comp-box"/>
+    <rect x="552" y="189" width="18" height="12" rx="1.5" class="comp-icon-outer"/>
+    <rect x="548" y="191" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <rect x="548" y="196" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <text x="500" y="215" text-anchor="middle" class="label-bold">Cart &amp; Orders</text>
+    <text x="500" y="232" text-anchor="middle" class="label-normal">Order Processing</text>
+
+    <!-- Provided interface (lollipop) -->
+    <line x1="420" y1="220" x2="365" y2="220" class="line"/>
+    <circle cx="360" cy="220" r="6" class="iface-circle"/>
+
+    <!-- Required interface (socket) from client -->
+    <line x1="190" y1="250" x2="260" y2="250" class="line-dashed"/>
+    <line x1="260" y1="250" x2="260" y2="220" class="line-dashed"/>
+    <line x1="260" y1="220" x2="348" y2="220" class="line-dashed"/>
+    <path d="M 348,213 A 7,7 0 0,1 348,227" class="iface-socket"/>
+    <text x="310" y="210" text-anchor="middle" class="iface-label">order</text>
+
+    <!-- Data interface to DB -->
+    <line x1="595" y1="220" x2="680" y2="220" class="line"/>
+    <circle cx="685" cy="220" r="5" class="iface-circle"/>
+    <line x1="690" y1="220" x2="790" y2="220" class="line-dashed"/>
+    <line x1="790" y1="220" x2="790" y2="280" class="line-dashed"/>
+    <text x="640" y="210" text-anchor="middle" class="iface-label">data</text>
+
+    <!-- ===== Component 3: Products / Catalog ===== -->
+    <rect x="420" y="305" width="175" height="70" rx="3" class="comp-box"/>
+    <rect x="552" y="309" width="18" height="12" rx="1.5" class="comp-icon-outer"/>
+    <rect x="548" y="311" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <rect x="548" y="316" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <text x="500" y="335" text-anchor="middle" class="label-bold">Products</text>
+    <text x="500" y="352" text-anchor="middle" class="label-normal">Catalog Management</text>
+
+    <!-- Provided interface (lollipop) -->
+    <line x1="420" y1="340" x2="365" y2="340" class="line"/>
+    <circle cx="360" cy="340" r="6" class="iface-circle"/>
+
+    <!-- Required interface (socket) from client -->
+    <line x1="190" y1="260" x2="240" y2="260" class="line-dashed"/>
+    <line x1="240" y1="260" x2="240" y2="340" class="line-dashed"/>
+    <line x1="240" y1="340" x2="348" y2="340" class="line-dashed"/>
+    <path d="M 348,333 A 7,7 0 0,1 348,347" class="iface-socket"/>
+    <text x="310" y="330" text-anchor="middle" class="iface-label">catalog</text>
+
+    <!-- Data interface to DB -->
+    <line x1="595" y1="340" x2="680" y2="340" class="line"/>
+    <circle cx="685" cy="340" r="5" class="iface-circle"/>
+    <line x1="690" y1="340" x2="790" y2="340" class="line-dashed"/>
+    <line x1="790" y1="340" x2="790" y2="320" class="line-dashed"/>
+    <text x="640" y="330" text-anchor="middle" class="iface-label">data</text>
+
+    <!-- ===== Component 4: Recommendations ===== -->
+    <rect x="420" y="425" width="175" height="70" rx="3" class="comp-box"/>
+    <rect x="552" y="429" width="18" height="12" rx="1.5" class="comp-icon-outer"/>
+    <rect x="548" y="431" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <rect x="548" y="436" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <text x="500" y="455" text-anchor="middle" class="label-bold">Recommendations</text>
+    <text x="500" y="472" text-anchor="middle" class="label-normal">Content-Based Filtering</text>
+
+    <!-- Provided interface (lollipop) -->
+    <line x1="420" y1="460" x2="365" y2="460" class="line"/>
+    <circle cx="360" cy="460" r="6" class="iface-circle"/>
+
+    <!-- Required interface (socket) from client -->
+    <line x1="190" y1="270" x2="220" y2="270" class="line-dashed"/>
+    <line x1="220" y1="270" x2="220" y2="460" class="line-dashed"/>
+    <line x1="220" y1="460" x2="348" y2="460" class="line-dashed"/>
+    <path d="M 348,453 A 7,7 0 0,1 348,467" class="iface-socket"/>
+    <text x="305" y="450" text-anchor="middle" class="iface-label">recommend</text>
+
+    <!-- Interface to scikit-learn -->
+    <line x1="595" y1="460" x2="680" y2="460" class="line"/>
+    <circle cx="685" cy="460" r="5" class="iface-circle"/>
+    <line x1="690" y1="460" x2="790" y2="460" class="line-dashed"/>
+    <!-- <text x="640" y="450" text-anchor="middle" class="iface-label">ML</text> -->
+
+    <!-- ========== EXTERNAL: SQLite Database (Right) ========== -->
+    <!-- Database cylinder -->
+    <ellipse cx="870" cy="285" rx="55" ry="14" class="db-shape"/>
+    <rect x="815" y="285" width="110" height="50" fill="#fff" stroke="#222" stroke-width="1.8"/>
+    <ellipse cx="870" cy="335" rx="55" ry="14" class="db-shape"/>
+    <line x1="815" y1="285" x2="815" y2="335" stroke="#222" stroke-width="1.8"/>
+    <line x1="925" y1="285" x2="925" y2="335" stroke="#222" stroke-width="1.8"/>
+    <text x="870" y="307" text-anchor="middle" class="label-bold">SQLite</text>
+    <text x="870" y="323" text-anchor="middle" class="label-normal">Database</text>
+
+    <!-- ========== EXTERNAL: scikit-learn (Right bottom) ========== -->
+    <rect x="790" y="430" width="160" height="60" rx="3" class="comp-box"/>
+    <rect x="907" y="434" width="18" height="12" rx="1.5" class="comp-icon-outer"/>
+    <rect x="903" y="436" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <rect x="903" y="441" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <text x="865" y="458" text-anchor="middle" class="label-bold">scikit-learn</text>
+    <text x="865" y="474" text-anchor="middle" class="label-normal">(External)</text>
+
+    <!-- ========== EXTERNAL: Media Storage (Right top) ========== -->
+    <!-- Folder shape -->
+    <rect x="810" y="140" width="120" height="55" rx="3" class="comp-box"/>
+    <path d="M 810,155 L 810,145 Q 810,140 815,140 L 845,140 L 852,148 L 930,148" fill="none" stroke="#222" stroke-width="1.5"/>
+    <text x="870" y="170" text-anchor="middle" class="label-bold">Media</text>
+    <text x="870" y="185" text-anchor="middle" class="label-normal">Storage</text>
+
+    <!-- Line from Products to Media -->
+    <line x1="595" y1="320" x2="625" y2="320" class="line-dashed"/>
+    <line x1="625" y1="320" x2="625" y2="168" class="line-dashed"/>
+    <line x1="625" y1="168" x2="810" y2="168" class="line-dashed"/>
+    <text x="650" y="240" text-anchor="start" class="iface-label">images</text>
+
+    <!-- ========== ADMIN CONSOLE (Bottom) ========== -->
+    <!-- Stick figure -->
+    <!-- <circle cx="370" cy="555" r="12" class="actor-circle"/> -->
+    <!-- <line x1="370" y1="567" x2="370" y2="590" stroke="#222" stroke-width="1.6"/> -->
+    <!-- <line x1="355" y1="577" x2="385" y2="577" stroke="#222" stroke-width="1.6"/> -->
+    <!-- <line x1="370" y1="590" x2="355" y2="608" stroke="#222" stroke-width="1.6"/> -->
+    <!-- <line x1="370" y1="590" x2="385" y2="608" stroke="#222" stroke-width="1.6"/> -->
+    <!-- <text x="370" y="628" text-anchor="middle" class="label-normal">Admin</text> -->
+    <!-- <text x="370" y="643" text-anchor="middle" class="label-normal">Console</text> -->
+
+    <!-- Admin Panel Component -->
+    <rect x="450" y="540" width="175" height="55" rx="3" class="comp-box"/>
+    <rect x="582" y="544" width="18" height="12" rx="1.5" class="comp-icon-outer"/>
+    <rect x="578" y="546" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <rect x="578" y="551" width="7" height="4" rx="1" class="comp-icon-tab"/>
+    <text x="530" y="565" text-anchor="middle" class="label-bold">Django</text>
+    <text x="530" y="580" text-anchor="middle" class="label-normal">Admin Panel</text>
+
+    <!-- Admin Console to Admin Panel line -->
+    <!-- <line x1="395" y1="575" x2="450" y2="568" class="line"/> -->
+
+    <!-- Admin Panel to DB -->
+    <line x1="625" y1="568" x2="700" y2="568" class="line"/>
+    <circle cx="705" cy="568" r="5" class="iface-circle"/>
+    <line x1="710" y1="568" x2="790" y2="568" class="line-dashed"/>
+    <line x1="790" y1="568" x2="790" y2="340" class="line-dashed"/>
+    <text x="650" y="558" text-anchor="middle" class="iface-label">data</text>
+
+    <!-- ========== TITLE ========== -->
+    <!-- <text x="525" y="670" text-anchor="middle" class="label-small">TechKart E-Commerce Platform - Component Diagram (BCA 6th Sem Project-II)</text> -->
+
+</svg>
+</body>
+</html>
